@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Панель диспетчера</h2>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-auto">
+    <select name="period" class="form-select">
+      <option value="day">День</option>
+      <option value="week">Неделя</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <select name="driver" class="form-select">
+      <option value="">Все водители</option>
+      {% for d in drivers %}
+      <option value="{{ d.id }}">{{ d.username }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <select name="vehicle" class="form-select">
+      <option value="">Все ТС</option>
+      {% for v in vehicles %}
+      <option value="{{ v.id }}">{{ v.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <select name="status" class="form-select">
+      <option value="">Все статусы</option>
+      <option value="open">open</option>
+      <option value="closed">closed</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary">Фильтровать</button>
+  </div>
+  <div class="col-auto">
+    <a href="/dispatcher/export" class="btn btn-secondary">Экспорт CSV</a>
+  </div>
+</form>
+<div class="mb-3">
+  <strong>Количество выездов:</strong> {{ total_count }}
+  <br>
+  <strong>Общий пробег:</strong> {{ total_mileage }}
+</div>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Водитель</th><th>ТС</th><th>Старт</th><th>Конец</th><th>Пробег</th><th>Статус</th></tr></thead>
+  <tbody>
+    {% for t in trips %}
+    <tr>
+      <td>{{ t.id }}</td>
+      <td>{{ t.driver.username if t.driver else '' }}</td>
+      <td>{{ t.vehicle.name if t.vehicle else '' }}</td>
+      <td>{{ t.start_time }}</td>
+      <td>{{ t.end_time }}</td>
+      <td>{% if t.end_odometer %}{{ (t.end_odometer - t.start_odometer) | round(2) }}{% endif %}</td>
+      <td>{{ t.status }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

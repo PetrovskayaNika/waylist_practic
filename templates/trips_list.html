@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Список путевых листов</h2>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>ТС</th><th>Старт</th><th>Конец</th><th>Пробег</th></tr></thead>
+  <tbody>
+    {% for t in trips %}
+    <tr>
+      <td>{{ t.id }}</td>
+      <td>{{ t.vehicle.name if t.vehicle else '' }}</td>
+      <td>{{ t.start_time }}</td>
+      <td>{{ t.end_time }}</td>
+      <td>{% if t.end_odometer %}{{ (t.end_odometer - t.start_odometer) | round(2) }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

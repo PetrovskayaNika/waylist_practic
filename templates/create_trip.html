@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Создать путевой лист</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">ТС</label>
+    <select name="vehicle_id" class="form-select">
+      {% for v in vehicles %}
+      <option value="{{ v.id }}">{{ v.name }} ({{ v.reg_number }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Показания спидометра (старт)</label>
+    <input name="start_odometer" class="form-control" required>
+  </div>
+  <button class="btn btn-primary">Создать</button>
+</form>
+{% endblock %}

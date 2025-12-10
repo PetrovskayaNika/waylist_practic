@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4 offset-md-4">
+    <h2>Вход</h2>
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Логин</label>
+        <input class="form-control" name="username">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Пароль</label>
+        <input type="password" class="form-control" name="password">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Роль</label>
+        <select name="role" class="form-select">
+          <option value="driver" {% if request.args.get('role')=='driver' %}selected{% endif %}>Водитель</option>
+          <option value="dispatcher" {% if request.args.get('role')=='dispatcher' %}selected{% endif %}>Диспетчер</option>
+        </select>
+      </div>
+      <button class="btn btn-primary">Войти</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

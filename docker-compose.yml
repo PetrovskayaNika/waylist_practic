@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      # Leave DATABASE_URL unset so app uses the default SQLite (app.db)
+      SECRET_KEY: "dev-secret"
+    volumes:
+      # Persist SQLite directory on the host so data survives container recreate
+      - ./data:/app/data
+
