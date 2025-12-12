@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   web:
     build: .
@@ -9,6 +7,9 @@ services:
       # Leave DATABASE_URL unset so app uses the default SQLite (app.db)
       SECRET_KEY: "dev-secret"
     volumes:
-      # Persist SQLite directory on the host so data survives container recreate
-      - ./data:/app/data
+      # Use a named Docker volume for data to avoid host bind-mount issues (OneDrive etc.)
+      - data:/app/data
+
+volumes:
+  data:
 

@@ -13,7 +13,6 @@ from models import User, Vehicle, Trip
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret')
 
-# create tables
 Base.metadata.create_all(bind=engine)
 
 
@@ -171,7 +170,6 @@ def driver_history():
 @role_required('dispatcher')
 def dispatcher_dashboard():
     db = next(get_db())
-    # default: today
     period = request.args.get('period', 'day')
     now = datetime.utcnow()
     if period == 'week':
@@ -179,7 +177,6 @@ def dispatcher_dashboard():
     else:
         start = datetime(now.year, now.month, now.day)
     q = db.query(Trip).filter(Trip.start_time >= start)
-    # filters
     driver = request.args.get('driver')
     vehicle = request.args.get('vehicle')
     status = request.args.get('status')
@@ -192,7 +189,6 @@ def dispatcher_dashboard():
     trips = q.order_by(Trip.start_time.desc()).all()
     drivers = db.query(User).filter_by(role='driver').all()
     vehicles = db.query(Vehicle).all()
-    # stats
     total_count = len(trips)
     total_mileage = 0
     for t in trips:
@@ -234,7 +230,6 @@ def export_csv():
 def seed_data():
     db = next(get_db())
     if db.query(User).count() == 0:
-        # create sample users
         u1 = User(username='driver1', password_hash=generate_password_hash('pass'), role='driver')
         u2 = User(username='dispatcher', password_hash=generate_password_hash('pass'), role='dispatcher')
         db.add_all([u1, u2])
