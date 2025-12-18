@@ -2,24 +2,24 @@
 {% block content %}
 <div class="row">
   <div class="col-md-4 offset-md-4">
-    <h2>Вход</h2>
+    <h2 data-i18n="login_title">Вход</h2>
     <form method="post">
       <div class="mb-3">
-        <label class="form-label">Логин</label>
-        <input class="form-control" name="username">
+        <label class="form-label" data-i18n="label_username">Логин</label>
+        <input class="form-control" name="username" data-i18n-placeholder="label_username">
       </div>
       <div class="mb-3">
-        <label class="form-label">Пароль</label>
-        <input type="password" class="form-control" name="password">
+        <label class="form-label" data-i18n="label_password">Пароль</label>
+        <input type="password" class="form-control" name="password" data-i18n-placeholder="label_password">
       </div>
       <div class="mb-3">
-        <label class="form-label">Роль</label>
+        <label class="form-label" data-i18n="label_role">Роль</label>
         <select name="role" class="form-select">
           <option value="driver" {% if request.args.get('role')=='driver' %}selected{% endif %}>Водитель</option>
           <option value="dispatcher" {% if request.args.get('role')=='dispatcher' %}selected{% endif %}>Диспетчер</option>
         </select>
       </div>
-      <button class="btn btn-primary">Войти</button>
+      <button class="btn btn-primary" data-i18n="btn_login">Войти</button>
     </form>
   </div>
 </div>

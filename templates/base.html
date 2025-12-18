@@ -9,14 +9,18 @@
   <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light mb-3">
       <div class="container-fluid">
-        <a class="navbar-brand" href="/">Путевые листы</a>
+        <a id="brand" class="navbar-brand" href="/" data-i18n="brand">Путевые листы</a>
+        <div class="d-flex align-items-center">
+          <button id="theme-toggle" class="btn btn-outline-secondary me-2" title="Toggle theme">☀️</button>
+          <button id="lang-toggle" class="btn btn-outline-secondary me-3" title="Toggle language">EN</button>
+        </div>
         <div class="collapse navbar-collapse">
           <ul class="navbar-nav ms-auto">
             {% if session.username %}
-            <li class="nav-item"><span class="nav-link">{{ session.username }} ({{ session.role }})</span></li>
-            <li class="nav-item"><a class="nav-link" href="/logout">Выйти</a></li>
+            <li class="nav-item"><span id="nav-user" class="nav-link">{{ session.username }} ({{ session.role }})</span></li>
+            <li class="nav-item"><a id="nav-logout" class="nav-link" href="/logout" data-i18n="nav_logout">Выйти</a></li>
             {% else %}
-            <li class="nav-item"><a class="nav-link" href="/login">Войти</a></li>
+            <li class="nav-item"><a id="nav-login" class="nav-link" href="/login" data-i18n="nav_login">Войти</a></li>
             {% endif %}
           </ul>
         </div>
@@ -32,5 +36,104 @@
       {% endwith %}
       {% block content %}{% endblock %}
     </div>
+  
+  <style>
+    body.dark {
+      background-color: #121212;
+      color: #eaeaea;
+    }
+    body.dark .navbar, body.dark .container {
+      background-color: transparent !important;
+    }
+    body.dark .btn-outline-secondary {
+      color: #eaeaea;
+      border-color: #444;
+    }
+  </style>
+
+  <script>
+    // Theme and language toggles
+    (function(){
+      const themeBtn = document.getElementById('theme-toggle');
+      const langBtn = document.getElementById('lang-toggle');
+      const THEME_KEY = 'site_theme';
+      const LANG_KEY = 'site_lang';
+
+      const translations = {
+        brand: { ru: 'Путевые листы', en: 'Waybills' },
+        nav_login: { ru: 'Войти', en: 'Login' },
+        nav_logout: { ru: 'Выйти', en: 'Logout' },
+        login_title: { ru: 'Вход', en: 'Sign in' },
+        label_username: { ru: 'Логин', en: 'Username' },
+        label_password: { ru: 'Пароль', en: 'Password' },
+        label_role: { ru: 'Роль', en: 'Role' },
+        role_driver: { ru: 'Водитель', en: 'Driver' },
+        role_dispatcher: { ru: 'Диспетчер', en: 'Dispatcher' },
+        btn_login: { ru: 'Войти', en: 'Login' },
+        create_trip_title: { ru: 'Создать путевой лист', en: 'Create trip' },
+        label_vehicle: { ru: 'ТС', en: 'Vehicle' },
+        label_start_odometer: { ru: 'Показания спидометра (старт)', en: 'Start odometer' },
+        btn_create: { ru: 'Создать', en: 'Create' },
+        dispatcher_create_title: { ru: 'Создать путевой лист (диспетчер)', en: 'Create trip (dispatcher)' },
+        label_driver: { ru: 'Водитель', en: 'Driver' },
+        label_transport: { ru: 'Транспорт', en: 'Vehicle' },
+        label_start_odometer_opt: { ru: 'Показание спидометра при выезде (опционально)', en: 'Start odometer (optional)' }
+      };
+
+      function applyTheme(t){
+        if(t === 'dark'){
+          document.body.classList.add('dark');
+          // show sun when dark as requested
+          themeBtn.textContent = '☀️';
+        } else {
+          document.body.classList.remove('dark');
+          // show moon when light
+          themeBtn.textContent = '🌙';
+        }
+      }
+
+      function applyLang(l){
+        langBtn.textContent = l === 'en' ? 'EN' : 'RU';
+        // translate elements with data-i18n
+        document.querySelectorAll('[data-i18n]').forEach(function(el){
+          var key = el.getAttribute('data-i18n');
+          if(translations[key] && translations[key][l]) el.textContent = translations[key][l];
+        });
+        // translate elements with data-i18n-placeholder
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+          var key = el.getAttribute('data-i18n-placeholder');
+          if(translations[key] && translations[key][l]) el.setAttribute('placeholder', translations[key][l]);
+        });
+        // translate select options specially for role
+        document.querySelectorAll('select[name="role"]').forEach(function(sel){
+          if(sel){
+            sel.querySelectorAll('option').forEach(function(opt){
+              if(opt.value === 'driver') opt.textContent = translations['role_driver'][l];
+              if(opt.value === 'dispatcher') opt.textContent = translations['role_dispatcher'][l];
+            });
+          }
+        });
+      }
+
+      // init
+      var curTheme = localStorage.getItem(THEME_KEY) || 'light';
+      var curLang = localStorage.getItem(LANG_KEY) || 'ru';
+      applyTheme(curTheme);
+      applyLang(curLang);
+
+      themeBtn.addEventListener('click', function(){
+        curTheme = (curTheme === 'dark') ? 'light' : 'dark';
+        localStorage.setItem(THEME_KEY, curTheme);
+        applyTheme(curTheme);
+      });
+
+      langBtn.addEventListener('click', function(){
+        curLang = (curLang === 'ru') ? 'en' : 'ru';
+        localStorage.setItem(LANG_KEY, curLang);
+        applyLang(curLang);
+      });
+    })();
+  </script>
+
   </body>
 </html>

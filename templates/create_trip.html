@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Создать путевой лист</h2>
+<h2 data-i18n="create_trip_title">Создать путевой лист</h2>
 <form method="post">
   <div class="mb-3">
-    <label class="form-label">ТС</label>
+    <label class="form-label" data-i18n="label_vehicle">ТС</label>
     <select name="vehicle_id" class="form-select">
       {% for v in vehicles %}
       <option value="{{ v.id }}">{{ v.name }} ({{ v.reg_number }})</option>
@@ -11,9 +11,9 @@
     </select>
   </div>
   <div class="mb-3">
-    <label class="form-label">Показания спидометра (старт)</label>
-    <input name="start_odometer" class="form-control" required>
+    <label class="form-label" data-i18n="label_start_odometer">Показания спидометра (старт)</label>
+    <input name="start_odometer" class="form-control" required data-i18n-placeholder="label_start_odometer">
   </div>
-  <button class="btn btn-primary">Создать</button>
+  <button class="btn btn-primary" data-i18n="btn_create">Создать</button>
 </form>
 {% endblock %}

@@ -200,6 +200,32 @@ def dispatcher_dashboard():
                            total_count=total_count, total_mileage=total_mileage)
 
 
+@app.route('/dispatcher/create', methods=['GET', 'POST'])
+@login_required
+@role_required('dispatcher')
+def dispatcher_create_trip():
+    db = next(get_db())
+    drivers = db.query(User).filter_by(role='driver').all()
+    vehicles = db.query(Vehicle).all()
+    if request.method == 'POST':
+        driver_id = int(request.form['driver_id'])
+        vehicle_id = int(request.form['vehicle_id'])
+        start_odometer = None
+        if request.form.get('start_odometer'):
+            try:
+                start_odometer = float(request.form.get('start_odometer'))
+            except ValueError:
+                flash('Неверное значение километража')
+                return redirect(url_for('dispatcher_create_trip'))
+        trip = Trip(driver_id=driver_id, vehicle_id=vehicle_id,
+                    start_odometer=start_odometer, status='open', start_time=datetime.utcnow())
+        db.add(trip)
+        db.commit()
+        flash('Путевой лист создан')
+        return redirect(url_for('dispatcher_dashboard'))
+    return render_template('dispatcher_create.html', drivers=drivers, vehicles=vehicles)
+
+
 @app.route('/dispatcher/export')
 @login_required
 @role_required('dispatcher')

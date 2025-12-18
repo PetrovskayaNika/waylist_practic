@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6 offset-md-3">
+    <h2 data-i18n="dispatcher_create_title">Создать путевой лист (диспетчер)</h2>
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label" data-i18n="label_driver">Водитель</label>
+        <select name="driver_id" class="form-select">
+          {% for d in drivers %}
+          <option value="{{ d.id }}">{{ d.username }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" data-i18n="label_transport">Транспорт</label>
+        <select name="vehicle_id" class="form-select">
+          {% for v in vehicles %}
+          <option value="{{ v.id }}">{{ v.name }} ({{ v.reg_number }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" data-i18n="label_start_odometer_opt">Показание спидометра при выезде (опционально)</label>
+        <input name="start_odometer" class="form-control" data-i18n-placeholder="label_start_odometer_opt">
+      </div>
+      <button class="btn btn-primary" data-i18n="btn_create">Создать</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
