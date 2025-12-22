@@ -128,6 +128,7 @@ docker-compose run web python -m pytest
 
 ## 📁 Структура проекта
 
+```bash
 waybill-project/
 ├── app.py                 # Основное Flask приложение
 ├── database.py            # Настройка подключения к БД
@@ -146,4 +147,4 @@ waybill-project/
     ├── login.html         # Страница входа
     ├── dashboard.html     # Панель управления
     └── waybills.html      # Список путевых листов
-
+```
